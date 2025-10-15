@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Happy Tihar</title>
+<style>
+  :root {
+    --bg1: #0b0f2a;
+    --bg2: #1a1f4b;
+    --gold: #ffd166;
+    --pink: #ff5db1;
+    --blue: #5dc1ff
+  }
+
+  html,
+  body {
+    height: 100%;
+    margin: 0
+  }
+
+  body {
+    display: grid;
+    place-items: center;
+    background: radial-gradient(120% 120% at 50% 20%, var(--bg2), var(--bg1));
+    overflow: hidden;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, 'Helvetica Neue', Arial
+  }
+
+  .wrap {
+    position: relative;
+    text-align: center;
+    padding: 5vh 4vw
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(28px, 8vw, 64px);
+    line-height: 1.1;
+    letter-spacing: .5px;
+    color: #fff;
+    text-shadow: 0 0 12px rgba(255, 255, 255, .25), 0 0 50px rgba(255, 209, 102, .35);
+  }
+
+  .gold {
+    background: linear-gradient(90deg, var(--gold), #fff5c4, var(--gold));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent
+  }
+
+  .sub {
+    margin-top: 10px;
+    font-size: clamp(14px, 3.5vw, 22px);
+    color: #cde3ff;
+    opacity: .9
+  }
+
+  /* flicker glow */
+  @keyframes pulse {
+
+    0%,
+    100% {
+      filter: brightness(1)
+    }
+
+    50% {
+      filter: brightness(1.25)
+    }
+  }
+
+  .glow {
+    animation: pulse 1.8s ease-in-out infinite
+  }
+
+  /* diyas */
+  .diyas {
+    position: absolute;
+    inset: 0;
+    pointer-events: none
+  }
+
+  .diya {
+    position: absolute;
+    font-size: clamp(18px, 5vw, 32px);
+    filter: drop-shadow(0 0 8px rgba(255, 205, 80, .55));
+    animation: float var(--dur) linear infinite;
+  }
+
+  @keyframes float {
+    from {
+      transform: translateY(8vh) translateX(var(--x0))
+    }
+
+    to {
+      transform: translateY(-110vh) translateX(calc(var(--x0) + var(--dx)))
+    }
+  }
+
+  /* sparks */
+  .spark {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: #fff;
+    opacity: .9;
+    animation: spark var(--sd) linear infinite
+  }
+
+  @keyframes spark {
+    from {
+      transform: translateY(0);
+      opacity: .9
+    }
+
+    to {
+      transform: translateY(-100vh);
+      opacity: 0
+    }
+  }
+
+  /* footer */
+  .ft {
+    position: fixed;
+    bottom: 14px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 12px;
+    color: #9fb6ff60
+  }
+</style>
+
+<body>
+  <div class="wrap">
+    <h1 class="glow"><span class="gold">Happy Tihar</span><br>to all Javraians ✨</h1>
+    <div class="sub">शुभ दिपावलि • प्रकाशको उत्सव • Festival of Lights</div>
+    <div class="diyas" id="diyas"></div>
+    <div class="diyas" id="sparks"></div>
+  </div>
+  <div class="ft">Long‑press to share • Made for Javraians 🪔</div>
+  <script>
+    // Minimal JS to sprinkle floating diyas and sparks; keeps HTML tiny for QR data URLs.
+    const D = document.getElementById('diyas');
+    const S = document.getElementById('sparks');
+    const W = innerWidth;
+    const N = 16; // diyas
+    for (let i = 0; i < N; i++) {
+      const e = document.createElement('div');
+      e.className = 'diya';
+      e.textContent = '🪔';
+      const x0 = (Math.random() * W - W / 2).toFixed(0) + 'px';
+      const dx = (Math.random() * 120 - 60).toFixed(0) + 'px';
+      const dur = (12 + Math.random() * 10).toFixed(1) + 's';
+      e.style.setProperty('--x0', x0);
+      e.style.setProperty('--dx', dx);
+      e.style.setProperty('--dur', dur);
+      e.style.left = Math.random() * 100 + '%';
+      e.style.bottom = '-10vh';
+      e.style.animationDelay = (-Math.random() * 10).toFixed(2) + 's';
+      D.appendChild(e);
+    }
+    // sparks
+    const M = 60;
+    for (let i = 0; i < M; i++) {
+      const p = document.createElement('div');
+      p.className = 'spark';
+      const sd = (4 + Math.random() * 6).toFixed(1) + 's';
+      p.style.setProperty('--sd', sd);
+      p.style.left = Math.random() * 100 + '%';
+      p.style.bottom = '-5vh';
+      p.style.opacity = (0.5 + Math.random() * 0.5).toFixed(2);
+      p.style.animationDelay = (-Math.random() * 6).toFixed(2) + 's';
+      S.appendChild(p);
+    }
+  </script>
+</body>
+
+</html>
